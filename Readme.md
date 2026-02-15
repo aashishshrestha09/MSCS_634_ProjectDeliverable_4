@@ -1,16 +1,17 @@
-# MSCS 634 – Project Deliverable 4  
+# MSCS 634 – Project Deliverable 4
+
 **Comprehensive Data Mining and Predictive Analytics on Online Retail Data**
 
 **Course:** MSCS 634 – Advanced Big Data and Data Mining (Spring 2026)  
 **Institution:** University of the Cumberlands  
 **Team Members:** Mazen Abdul Rahman Mohammed · Aashish Shrestha · Mahesh Gaire  
-**Date:** February 2026  
+**Date:** February 2026
 
 ---
 
 ## Project Overview
 
-This project applies a **full data mining lifecycle**—from data collection and cleaning through predictive modeling and pattern discovery—using the **Online Retail** transactional dataset. Across four deliverables, we progressively developed **regression, classification, clustering, and association rule mining models** to extract actionable business insights relevant to real-world e-commerce decision-making.
+This project analyzes the **Online Retail** dataset across four deliverables, moving from data cleaning and EDA to regression, classification, clustering, and association rule mining. The goal is to summarize what the data shows and how those findings can support e-commerce decisions.
 
 Deliverable 4 serves as the **integrated capstone**, consolidating all prior analyses, findings, and methodological decisions into a unified submission.
 
@@ -30,15 +31,17 @@ After rigorous cleaning, the final analytical dataset contained approximately **
 
 ## Project Steps
 
-### 1) Data Collection, Cleaning, and Exploration (Deliverable 1)
+### 1. Data Collection, Cleaning, and Exploration (Deliverable 1)
 
 Key preprocessing steps included:
+
 - Removal of cancelled transactions, duplicates, and invalid quantities/prices
 - Elimination of records missing `CustomerID` or `Description`
 - Conversion of `InvoiceDate` to datetime
 - Feature creation: `TotalPrice = Quantity × UnitPrice`
 
 Exploratory analysis highlighted:
+
 - Heavy right skew and extreme outliers in monetary variables
 - Strong seasonal trends with revenue peaking in November
 - Dominance of UK-based transactions (majority of revenue across 38 countries)
@@ -46,20 +49,23 @@ Exploratory analysis highlighted:
 
 ---
 
-### 2) Regression Modeling and Revenue Prediction (Deliverable 2)
+### 2. Regression Modeling and Revenue Prediction (Deliverable 2)
 
 Transactions were aggregated to the **invoice level** (~18,500 invoices), producing engineered features related to:
+
 - Quantity metrics (e.g., total quantity, line items, unique products)
 - Price statistics (e.g., mean, min/max, price range, standard deviation)
 - Temporal patterns (hour, day of week, month, weekend flag)
 - Geographic indicator (`IsUK`)
 
 Regression models applied:
+
 - Multiple Linear Regression
 - Ridge Regression (L2)
 - Lasso Regression (L1)
 
 Major results:
+
 - Models achieved **R² consistently > 0.7** on both test split and cross-validation
 - Regularization improved stability and generalization under correlated predictors
 - Quantity and price features were consistently the strongest drivers of invoice revenue
@@ -67,15 +73,17 @@ Major results:
 
 ---
 
-### 3) Classification, Clustering, and Pattern Mining (Deliverable 3)
+### 3. Classification, Clustering, and Pattern Mining (Deliverable 3)
 
 #### Classification — High-Value Customer Prediction
+
 - Models: Decision Tree (baseline + tuned) and k-NN
 - Approach: Temporal feature/label split to avoid leakage (predicting future customer value from past behavior)
 - Outcome: Tuned Decision Tree improved generalization (notably AUC-ROC and F1), while k-NN produced strong overall accuracy
 - Strongest predictors: **Monetary spend** and **product diversity**
 
 #### Clustering — Customer Segmentation (K-Means on RFM)
+
 - Segmented **3,564 customers** into **4 clusters**
 - Optimal k selected using Elbow + Silhouette (silhouette ≈ 0.54 at k=4)
 - Interpretable segments:
@@ -85,6 +93,7 @@ Major results:
   - VIP champions
 
 #### Association Rule Mining — Co-Purchase Patterns
+
 - Method: Apriori on UK transactions
 - Output: High-lift product association rules
 - Use cases: Bundling, cross-selling recommendations, store layout, and inventory alignment
@@ -109,6 +118,15 @@ Major results:
 - Retention strategy and loyalty tier design
 - Product bundling and recommendation systems
 - Demand planning and inventory optimization
+
+---
+
+## Ethical Considerations
+
+- **Privacy and data sensitivity:** The dataset contains pseudonymous `CustomerID` values with no direct personal identifiers. Analyses are performed at aggregated invoice and customer levels to avoid revealing individual purchase details.
+- **Bias and representativeness:** Transactions are heavily UK-centric, which may bias models and insights toward UK purchasing behavior. This limitation is acknowledged when generalizing results to other regions.
+- **Fairness in targeting:** Customer segmentation and high-value prediction could lead to unequal marketing treatment. We mitigate this by using transparent features (RFM+) and by framing outputs as decision support rather than automated exclusion.
+- **Leakage prevention:** Temporal train/label splitting prevents using future information to predict current behavior, reducing overly optimistic performance and unfair decision-making.
 
 ---
 
