@@ -10,7 +10,7 @@
 
 ## Project Overview
 
-This project applies a **full data mining lifecycle**—from data collection and cleaning through predictive modeling and pattern discovery—using the **Online Retail** transactional dataset. Across four deliverables, we progressively developed **regression, classification, clustering, and association rule mining models** to extract actionable business insights relevant to real-world e-commerce decision-making.
+This project applies a **full data mining lifecycle** from data collection and cleaning through predictive modeling and pattern discovery using the **Online Retail** transactional dataset. Across four deliverables, we progressively developed **regression, classification, clustering, and association rule mining models** to extract actionable business insights relevant to real-world e-commerce decision-making.
 
 Deliverable 4 serves as the **integrated capstone**, consolidating all prior analyses, findings, and methodological decisions into a unified submission.
 
